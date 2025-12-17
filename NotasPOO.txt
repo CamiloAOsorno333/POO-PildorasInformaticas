@@ -1,0 +1,179 @@
+
+clase 1
+
+Pasos cuando voy a programar
+
+
+analisis= observar la necesidad que se me esta planteando - leer para entender que es lo que me piden  - Entender
+
+
+modelar= modelar en papel(trasladar lo que se ha leido al papel con dibujos,paso a paso) y diagramar en UML (paso a paso )
+
+
+programar= trasladar a codigo lo que se modelo y diagramo
+
+
+
+
+Clase 2
+
+Por que surgió el paradigma de POO
+
+al principio era la programación estructurada con ordenadores Spectrum, con lenguaje Vice, una orden se ejecuta 
+detras de otra.
+
+se dio la programación orientada a objetos, para corregir de mejor manera los errores, llevar un codigo mas limpio,
+mantener mejor el código 
+
+trasladar las cosas de la vida real al codigo de programación, por medio de objetos y entidades (bases de datos).
+
+se traslada 
+								clases (fabrica de objetos) 
+
+								objeto 
+						
+	propiedades(atributos)					métodos
+	¿cómo es?								¿Qué hace ese objeto?
+	
+
+Pilares del POO
+-herencia 
+-abstraccion 
+-polimorfismo
+-Encapsulamiento
+
+
+
+Clase 3
+ejemplos de objetos
+carros 
+arboles
+jarra
+mesa
+silla
+
+objetos en el mundo del codigo 
+ventana
+usuario
+botón
+menú
+conexión
+
+clases  y abstraccion
+
+clase (fabrica)---> 	Nos permite crear o fabricar objetos iguales o similares, por medio de propiedades (atributos) y métodos(acciones que puede realizar)
+			            Nota= Se debe distinguir entre propiedad y valor
+
+abstracción --> es el ejercicio mental que se hace para extraer las propiedades (atributos) y los metodos comunes en una clase
+
+
+Clase 4 
+Modularización
+
+dividir el programa en varios bloques, modulos o partes, su estructura es dividida; esto significa que el código lo
+podemos reutilizar y realizar los trabajos mas rapido. 
+
+Podemos escalar la aplicación, que sea mas funcional, que haga mas cosas. 
+
+Mantenibilidad y legibilidad
+
+Depuración de errores 
+
+Modulos en codificación 
+
+Modulo 1--  conenxiones ---- Submodulos (paqutes)--- clases 
+
+Modulo 2--  Interfaz de usuario 
+
+Modulo 3-- comunicación entre modulos 
+
+Modulo 4-- otras tareas 
+
+En cada módulo, se anidan las clases   
+
+
+Aplicaciones cliente -- servidor 
+tienen un patron de diseño especifico MVC, con el objetivo de que el programador pueda afrontarlo con soltura
+	
+	modulo 1 - modelo (conexión bd)
+	
+	modulo 2 - vista (graficos y apariencia, interfaz de usuario)
+	
+	modulo 3 - controlador (controlador, comunicar el modelo con la vista ej= peticiones de una ventana o pagina a la BD y biseversa)
+
+
+Clase 5
+Herencia
+
+trasladar algo real a nuestro código, donde hay una clase padre, hijos, nietos 
+
+						
+						clase principal 
+						
+						clase hija
+						
+						clase nieta
+
+esto permite reutilizar código y la simplificación
+
+UML 
+lenguaje unificado de modelización
+es un lenguaje grafico, para visualizar de forma grafica, documentar un sistema de aplicación.
+no hay otros lenguajes graficos.
+ 
+se grafican  -procesos 
+				funciones 
+				expresiones de lenguaje 
+				esquemas de bases de datos 
+				
+				clases-se utiliza un rectangulo con tres partes
+												nombre de clase
+												propiedades 
+												metodos
+												
+en uml  ejemplo
+
+			nombre Clase
+			-----------------
+			atributos
+			*ancho  *cuadro texto
+			*alto   *titulo
+			*color  *botones
+			--------------------
+			metodos
+			-aparece
+			-desaparece
+			-valida datos
+			-envía datos
+												
+en las clases se repiten los atributos y los metodos 
+
+DRY	-- Es el principio de no Repetir código
+
+aquí entra la herencia, todo lo que se repite en cada uno de los objetos, llevalo a una clase.
+
+también se da una jerarquia de herencia  
+
+				clase superclase o clase padre (tiene los atributos y metodos que se repiten en todos los objetos)
+				
+				subclase hija (se adicionan los atributos y metodos que necesita para poder exitir)
+				
+				si una subclase no tiene nada propio, no se debe crear
+				
+				las subclases puede tener hijos también
+
+Clase 6
+Ejemplo Practico 
+
+Aplicación movil 
+indica la ruta correcta de un punto "a" a un punto "b"
+
+punto inicio
+punto final 
+latitud 
+logitud
+
+etapas o pasos de este proceso
+-geolocalizarme 
+-introducir el destino
+-calculo de ruta
