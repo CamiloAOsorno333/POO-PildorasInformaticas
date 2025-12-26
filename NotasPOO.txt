@@ -173,7 +173,289 @@ punto final
 latitud 
 logitud
 
-etapas o pasos de este proceso
+Etapas o pasos de este proceso
 -geolocalizarme 
 -introducir el destino
 -calculo de ruta
+-Eleccion de medio de transporte idoneo
+-Calculo de tiempo estimado
+-Calculode coste estimado
+
+los pasos y la forma depende de como lo tiene el programador en la cabeza o si es un encargo de otra persona
+
+es bueno escribir todo esto a mano para poder hacer los mejor 
+
+Ahora sigue la Abstacción de objetos:
+
+usuario  
+
+posición actual
+
+destino
+
+ruta
+
+transporte
+
+duracion del viaje
+
+coste del viaje
+
+
+Analisis de los objetos para determinar los atributos y los metodos 
+
+
+Clase 7
+Analisis de los objetos para determinar los atributos y los metodos 
+  
+		USUARIO
+	propiedades
+		id
+		nombre usuario
+		contraseña
+	Metodos
+		Comienzo de ruta
+		
+	
+		Posición Actual
+	propiedades
+		latitud
+		longitud
+	Metodos
+		Establecer latitud
+		Establecer longitud
+		
+		DESTINO
+	propiedades
+		longitud
+		latitud
+	Metodos
+		Establecer latitud
+		Establecer longitud
+		
+						TRANSPORTE
+		Metro									
+	propiedades 
+		id
+		Nro. Linea
+		Estaciones
+		Horario
+		Coste Aproximado
+		Tiempo
+		
+		Bus Urbano
+	propiedades 
+		id
+		Nro. Linea
+		Paradas
+		Horario
+		Coste Aproximado
+		Tiempo
+		
+		Taxi
+	propiedades 
+		id
+		Coste Aproximado
+		Tiempo
+		Comodidad
+	Metodos
+		Reservar
+		
+		
+		Avión
+	propiedades
+		id
+		compañia
+		Coste aproximado
+		equipaje
+		clase
+		tiempo
+	Metodos
+		Reservar
+		
+		Tren
+	propiedades
+		id
+		Coste aproximado
+		clase
+		tiempo
+	Metodos
+		Reservar
+		
+		Barco
+	propiedades
+		id
+		Coste aproximado
+		camarote
+		tiempo
+		vehiculo a bordo
+	Metodos
+		Reservar
+		
+		
+		DURACION DE VIAJE
+	propiedades
+		id
+		Hora de Salida
+		Hora fin
+	Metodos
+		Reservar
+		
+		COSTE DE VIAJE
+	propiedades
+		euro 
+		dolar 
+		pesos
+	Metodos
+		cálculo coste 
+		conversion euro
+		
+		
+Clase 8
+Jerarquización de herencia 
+
+Se debe evitar repetir codigo y si hay cosas iguales se pueden y deben fusionar 
+
+por ejemplo los medios de transporte 
+
+en uml se indica con una flecha de cabeza hueca que subclase hereda de cual herencia
+	
+											TRANSPRTE  como superclase
+												-id 
+												-coste 
+												-tiempo
+												*Reserva 
+		
+	
+	↑					    ↑					↑			↑				↑						↑
+	Transporte Urbano	|	Taxi			Avión        Barco    		 			Tren
+	No. linea			|	Comodidad	 	Compañia	 Camarote					clase
+	Horario		        |    			    Equipaje	 Vehículo a bordo
+------------------------	 					
+  ↑				↑
+Metro			Bus
+-Estaciones 	-Paradas
+	   
+		
+
+Clase 10
+Encapsulamiento
+
+comportamiento de los objetos en la vida real, consiste en ocultar que no se pueden tocar o que no deben 
+estar accesible a todas las personas
+		
+me sirve en aspectos de seguridad, para que no me manipulen las variables y por ende los datos 
+
+se determina que quiero encapsular 
+
+en java se utiliza conla plabra "private", tanto en los atributos, como en las funciones
+
+
+Clase 10
+Continuación Encapsulamiento
+Metodos de acceso, los cuales se utilizan para poder manipular los atributos
+
+que son getters y setter
+
+setter -- set establecer= establecer el valor de la propiedad (es un metodo de operción no lleva return, es x gral un void)
+getter -- obtener el valor de la propiedad (es un metodo que nos retorna un valor, poner return)
+
+set + Propiedad --- setPropiedad
+
+get + Valor de la propiedad -- getPropiedad 
+
+
+esto se hace para obtener y establecer el valor de una propiedad 
+
+void setPropiedad(){
+	valor= 45;
+}
+
+double getValor(){
+	return Propiedad;
+}
+
+Luego en el main 
+
+para utilizarlos por fuera de la clase 
+
+	nombreClase + (.) + setPropiedad();
+	
+	System.out.println("texto " + getPropiedad);
+
+
+cuando se trate de metodos, se encapsulan para que en casos como el de la modularización (dividir una tarea importante 
+en varias tareas), llevamos todas esos metodos al metodo madre, invocandolos dentro del ese metodo, pero encapsulandolos 
+con la expresión "private"; así no las modifican, cuando las invocamos en otra clase.
+
+
+
+Clase 11
+Poliformismo
+Capacidad que tienen los objetos de cambiar de forma
+
+-tipos de datos= al momento de declara una variable se debe indicar el tipo de dato, en lo leg fte tipados, en la ejecución no cambiar
+-herencia=
+-Enlazado dinamico 
+-Principio de sustitución
+
+
+todas las clases en java heredan de la superclase object.
+
+nomenclatura del punto 
+
+	objeto.propiedad;
+	objeto.metodo();
+	
+
+Clase 12
+Poliformismo
+
+
+Las instancias de los objetos debe corresponder a la clase de la que se origina, de lo contrario en 
+lenguajes como java generan error.
+
+Flexibilización de tipos, en el caso de las herencias 
+
+La jerarquia de la herencia de las clases las define el programador, dependiendo como quiere que funcione el programa.
+
+Regla "es siempre un", es un principio con cualquier número de clases
+	
+	-un empleado es siempre un director?
+	R/=No.  entonces empleado no puede heredar de un director, en cambio un director siempre va a ser un empleado, 
+	entonces director, hereda de un empleado.
+	
+	esto es flexibilización de tipos o principio de sustitución, por ejemplo en java permite instanciar un objeto
+	con un tipo o clase de otro, gracias a la herencia y sigue teniendo sus metodos.
+	
+	
+	un objeto que en principio es de una clase, se esta comportando con metodos de otra clase.
+	
+	ha cambiado su forma 
+	
+	para ver emp1.getClass().getSimpleName();
+	
+	por medio de arrays puedo crear varios objetos 
+	
+	ejemplo
+	
+		Empleado [] losEmpleados= new Empleado[5];
+		losEmpleados[0]= new Empleado; 
+		losEmpleados[1]= new Empleado; 
+		losEmpleados[2]= new Empleado; 
+		losEmpleados[3]= new Director; -----Poliformismo y enlazado dinamoco y sustitución (este mostrara el metodo de trabajo de director) 
+		losEmpleados[4]= new Empleado; 
+		losEmpleados[5]= new Empleado; 
+		
+		for(Empleado obj: losEmpleados){
+			obj.trabaja();
+		
+		};
+ el enlazado dinamico consiste que mientras se ejecuta el programa, es capaz de enlazar con dos metodos de clases 
+ diferentes, de forma dinamica.
+		
+		
+		
+		
+		
+		
